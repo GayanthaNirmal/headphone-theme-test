@@ -1,0 +1,110 @@
+/* Aura Audio - Responsive (Ravi Klaassens Inspired) */
+
+@media (max-width: 1200px) {
+    .aura-features__grid { gap: 2px; }
+    .aura-products__grid { gap: 20px; }
+    .aura-footer__grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    .aura-footer__grid > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 992px) {
+    .aura-container { padding: 0 24px; }
+    .aura-header__nav { display: none; }
+    .aura-header__menu-toggle { display: flex; }
+    body { cursor: auto; }
+    a, button { cursor: pointer; }
+    .aura-cursor, .aura-cursor__ring { display: none !important; }
+
+    .aura-hero__text { max-width: 100%; }
+    .aura-hero__stats { gap: 32px; }
+    .aura-hero__fixed-cta { display: none; }
+
+    .aura-features__grid { grid-template-columns: 1fr; }
+    .aura-features__statement-text { font-size: clamp(20px, 4vw, 32px); }
+
+    .aura-products__grid { grid-template-columns: repeat(2, 1fr); }
+
+    .aura-testimonials__slider { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+
+    .aura-newsletter__inner { flex-direction: column; text-align: center; }
+    .aura-newsletter__form { max-width: 100%; width: 100%; }
+
+    .aura-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+    .aura-dock { display: none; }
+}
+
+@media (max-width: 768px) {
+    .aura-hero { min-height: 100svh; }
+    .aura-hero__content { padding: 100px 0 60px; }
+    .aura-hero__title { font-size: clamp(28px, 8vw, 42px); }
+    .aura-hero__subtitle { font-size: 14px; }
+    .aura-hero__actions { flex-direction: column; }
+    .aura-hero__actions .aura-magnetic { width: 100%; }
+    .aura-hero__actions .aura-btn { width: 100%; justify-content: center; }
+    .aura-hero__stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .aura-hero__stat-num { font-size: 24px; }
+    .aura-hero__scroll { display: none; }
+    .aura-hero__year { display: none; }
+
+    .aura-features, .aura-featured-products,
+    .aura-testimonials, .aura-cta { padding: 100px 0; }
+
+    .aura-section-header { margin-bottom: 48px; }
+    .aura-section-title { font-size: clamp(24px, 6vw, 36px); }
+    .aura-statement { font-size: clamp(18px, 4vw, 28px); }
+
+    .aura-products__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .aura-product-card__info { padding: 16px 0 0; }
+    .aura-product-card__title { font-size: 13px; }
+    .aura-product-card__price { font-size: 15px; margin-bottom: 12px; }
+
+    .aura-feature-card { padding: 40px 28px; }
+    .aura-feature-card__stat-num { font-size: 40px; }
+
+    .aura-footer__grid { grid-template-columns: 1fr; gap: 32px; }
+    .aura-footer__bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+    .aura-cta__title { font-size: clamp(24px, 6vw, 36px); }
+    .aura-cta__text { font-size: 15px; }
+
+    .aura-mobile-nav { padding: 80px 24px 24px; }
+
+    .aura-intro__brand { letter-spacing: 4px; }
+}
+
+@media (max-width: 576px) {
+    .aura-products__grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+    .aura-newsletter__input-wrap { flex-direction: column; }
+    .aura-newsletter__btn { position: static; margin-top: 12px; }
+    .aura-hero__stats { flex-direction: column; align-items: center; gap: 16px; }
+    .aura-features__grid { gap: 12px; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .aura-hero__canvas { display: none; }
+    .aura-intro { display: none; }
+    .aura-intro__curtain--left, .aura-intro__curtain--right { display: none; }
+    [data-aura-reveal] { opacity: 1; transform: none; }
+    [data-hero-reveal] { opacity: 1; transform: none; }
+    .aura-img-reveal::after { display: none; }
+    .aura-img-reveal img { transform: none; }
+}
+
+/* Sticky Add to Cart on Mobile */
+@media (max-width: 768px) {
+    .aura-sticky-cart {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+        background: var(--bg-secondary); border-top: 1px solid var(--glass-border);
+        padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        transform: translateY(100%); transition: transform 0.4s var(--ease-out-expo);
+    }
+    .aura-sticky-cart.visible { transform: translateY(0); }
+    .aura-sticky-cart__price { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--accent); }
+    .aura-sticky-cart .aura-btn { flex: 1; justify-content: center; }
+}
